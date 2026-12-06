@@ -30,7 +30,8 @@ const handleSubmit = async (e) => {
   setStatus("");
 
   try {
-    const response = await fetch("https://freshgrocer-1.onrender.com/api/contact", {
+    // const response = await fetch("https://freshgrocer-1.onrender.com/api/contact", {
+    const response = await fetch("https://freshgrocer-01.onrender.com/api/contact", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

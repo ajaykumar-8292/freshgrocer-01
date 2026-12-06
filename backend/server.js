@@ -287,9 +287,13 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 
 // Import Routes
-const contactRoutes = require("./routes/contactRoutes");
-const orderRoutes = require("./routes/orderRoutes");
-const authRoutes = require("./routes/authRoutes");
+// const contactRoutes = require("./routes/contactRoutes");
+// const orderRoutes = require("./routes/orderRoutes");
+// const authRoutes = require("./routes/authRoutes");
+
+const contactRoutes = require("./Routes/contactRoutes");
+const orderRoutes = require("./Routes/orderRoutes");
+const authRoutes = require("./Routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;

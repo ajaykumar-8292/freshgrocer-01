@@ -1,154 +1,276 @@
-import { Phone } from "lucide-react";
-import { useState } from "react";
 
-import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function Login() {
 
-  const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
-  const handleLogin = async (e) => {
-  e.preventDefault();
+  // Login State
+  const [loginData, setLoginData] = useState({
+    email: "",
+    password: ""
+  });
 
-  try {
-    const response = await fetch("http://localhost:5001/api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: email,
-        password: password,
-      }),
+  // Registration State
+  const [registerData, setRegisterData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: ""
+  });
+
+  // Login Input Change
+  const handleLoginChange = (e) => {
+    setLoginData({
+      ...loginData,
+      [e.target.name]: e.target.value
     });
+  };
 
-    const data = await response.json();
+  // Registration Input Change
+  const handleRegisterChange = (e) => {
+    setRegisterData({
+      ...registerData,
+      [e.target.name]: e.target.value
+    });
+  };
 
-    alert(data.message);
-  } catch (error) {
-    console.error(error);
-    alert("Backend server se connection nahi ho raha.");
-  }
-};
+  // Login Submit
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(loginData)
+        }
+      );
 
+      const data = await response.json();
 
+      if (response.ok) {
+        alert(data.message || "Login successful!");
 
+        setLoginData({
+          email: "",
+          password: ""
+        });
+      } else {
+        alert(data.message || "Login failed!");
+      }
 
-  
-  return(
-<>
-<div className="md:pb-10  bg-black pt-20 grid grid-cols-1 md:grid-cols-2">
-<div>
-<form  onSubmit={handleLogin} class="max-w-sm mx-auto shadow-[0_0_15px_rgba(255,255,255,0.5)] bg-gray-800 h-100 pt-10 pb-10 pl-10 pr-10 rounded-sm mb-10">
+    } catch (error) {
+      console.error("Login Error:", error);
+      alert("Login backend is not connected!");
+    }
+  };
 
+  // Registration Submit
+  const handleRegister = async (e) => {
+    e.preventDefault();
 
-  <div class="mb-5">
-    <label for="email-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white ">Your email</label>
-    <input type="email" id="email-alternative"  value={email} 
-    onChange={(e) => setEmail(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="name@flowbite.com"  required />
-  </div>
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(registerData)
+        }
+      );
 
+      const data = await response.json();
 
+      if (response.ok) {
+        alert(data.message || "Registration successful!");
 
-  <div class="mb-5">
-    <label for="password-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white">Your password</label>
-    <input type="password" id="password-alternative" value={password}
-    onChange={(e) => setPassword(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="••••••••" required />
-  </div>
+        setRegisterData({
+          name: "",
+          email: "",
+          phone: "",
+          password: ""
+        });
+      } else {
+        alert(data.message || "Registration failed!");
+      }
 
+    } catch (error) {
+      console.error("Registration Error:", error);
+      alert("Registration backend is not connected!");
+    }
+  };
 
-  <div class="flex items-start mb-5 text-white">
-    <label for="remember-alternative" class="flex items-center h-5 text-white">
-      <input id="remember-alternative" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft text-whit" required />
-      <p class="ms-2 text-sm font-medium text-heading select-none text-white">I agree with the <a href="#" class="text-fg-brand hover:underline">terms and conditions</a>.</p>
-    </label>
-  </div>
+  return (
+    <>
+      <div className="md:pb-10 bg-black pt-20 grid grid-cols-1 md:grid-cols-2">
 
+        {/* LOGIN FORM */}
+        <div>
+          <form
+            onSubmit={handleLogin}
+            className="max-w-sm mx-auto shadow-[0_0_15px_rgba(255,255,255,0.5)] bg-gray-800 pt-10 pb-10 pl-10 pr-10 rounded-sm mb-10"
+          >
 
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your email
+              </label>
 
+              <input
+                type="email"
+                name="email"
+                value={loginData.email}
+                onChange={handleLoginChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
 
-  <button type="submit" class="text-white bg-blue-500 box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none cursor-pointer">Submit</button>
-  </form>
-</div>
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your password
+              </label>
 
+              <input
+                type="password"
+                name="password"
+                value={loginData.password}
+                onChange={handleLoginChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
 
+            <div className="flex items-center mb-5 text-white">
+              <input
+                type="checkbox"
+                required
+                className="w-4 h-4"
+              />
 
-<div>
-{/*second time */}
-<form  onSubmit={handleLogin} class="max-w-sm mx-auto shadow-[0_0_15px_rgba(255,255,255,0.5)] bg-gray-800 h-155 pt-10 pb-10 pl-10 pr-10 rounded-sm mb-5">
-<center><h1 className="text-3xl text-white font-medium md:mb-3 mb-3">REGISTRATION FORM</h1></center>
+              <p className="ml-2 text-sm text-white">
+                I agree with the terms and conditions.
+              </p>
+            </div>
 
-  <div class="mb-5">
-    <label for="name-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white">Your Name</label>
-    <input type="name" id="name-alternative"  value={name} 
-    onChange={(e) => setEmail(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="Enter your Nmae"  required />
-  </div>
+            <button
+              type="submit"
+              className="text-white bg-blue-500 hover:bg-blue-700 rounded-lg text-sm px-4 py-2.5 cursor-pointer"
+            >
+              Login
+            </button>
 
+          </form>
+        </div>
 
+        {/* REGISTRATION FORM */}
+        <div>
+          <form
+            onSubmit={handleRegister}
+            className="max-w-sm mx-auto shadow-[0_0_15px_rgba(255,255,255,0.5)] bg-gray-800 pt-10 pb-10 pl-10 pr-10 rounded-sm mb-5"
+          >
 
-  <div class="mb-5">
-    <label for="email-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white">Your Email</label>
-    <input type="email" id="email-alternative"  value={email} 
-    onChange={(e) => setEmail(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="name@flowbite.com"  required />
-  </div>
+            <center>
+              <h1 className="text-3xl text-white font-medium mb-3">
+                REGISTRATION FORM
+              </h1>
+            </center>
 
-<div class="mb-5">
-    <label for="phone-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white">Your Number</label>
-    <input type="phone" id="phone-alternative"  value={Phone} 
-    onChange={(e) => setEmail(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="Enter Your NUmber"  required />
-  </div>
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your Name
+              </label>
 
-  
+              <input
+                type="text"
+                name="name"
+                value={registerData.name}
+                onChange={handleRegisterChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
 
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your Email
+              </label>
 
+              <input
+                type="email"
+                name="email"
+                value={registerData.email}
+                onChange={handleRegisterChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
 
-  <div class="mb-5">
-    <label for="password-alternative" class="block mb-2.5 text-3xl font-medium text-heading text-white">Your password</label>
-    <input type="password" id="password-alternative" value={password}
-    onChange={(e) => setPassword(e.target.value)}
-    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body text-white" placeholder="••••••••" required />
-  </div>
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your Mobile Number
+              </label>
 
+              <input
+                type="tel"
+                name="phone"
+                value={registerData.phone}
+                onChange={handleRegisterChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your number"
+                required
+              />
+            </div>
 
-  <div class="flex items-start mb-5 text-white">
-    <label for="remember-alternative" class="flex items-center h-5 text-white">
-      <input id="remember-alternative" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft text-whit" required />
-      <p class="ms-2 text-sm font-medium text-heading select-none text-white">I agree with the <a href="#" class="text-fg-brand hover:underline">terms and conditions</a>.</p>
-    </label>
-  </div>
+            <div className="mb-5">
+              <label className="block mb-2.5 text-3xl font-medium text-white">
+                Your password
+              </label>
 
+              <input
+                type="password"
+                name="password"
+                value={registerData.password}
+                onChange={handleRegisterChange}
+                className="bg-gray-800 border text-sm block w-full px-3 py-2.5 text-white"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
 
+            <div className="flex items-center mb-5 text-white">
+              <input
+                type="checkbox"
+                required
+                className="w-4 h-4"
+              />
 
+              <p className="ml-2 text-sm text-white">
+                I agree with the terms and conditions.
+              </p>
+            </div>
 
-  <button type="submit" class="text-white bg-blue-500 box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none cursor-pointer">Submit</button>
-</form>
-</div>
+            <button
+              type="submit"
+              className="text-white bg-blue-500 hover:bg-blue-700 rounded-lg text-sm px-4 py-2.5 cursor-pointer"
+            >
+              Register
+            </button>
 
+          </form>
+        </div>
 
-
-
-  
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-</>
-
+      </div>
+    </>
   );
 }
 
